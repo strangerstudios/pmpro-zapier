@@ -45,7 +45,7 @@ switch ( $action ) {
 
 		// check the level before creating a user so that a bad request doesn't leave behind a user with no level
 		if ( ! ctype_digit( (string) $level_id ) || empty( pmpro_getLevel( $level_id ) ) ) {
-			$pmpro_error .= __( 'You must pass in valid level_id.', 'pmpro-zapier' );
+			$pmpro_error .= __( 'You must pass in a valid level_id.', 'pmpro-zapier' );
 		} elseif ( empty( $user ) ) {
 			// only update user data if this is a new user
 			$user_email = pmpro_getParam( 'user_email' );
@@ -157,7 +157,8 @@ switch ( $action ) {
 		// old level status
 		$old_level_status = pmpro_getParam( 'old_level_status', 'REQUEST', 'zapier_changed' );
 
-		$pmpro_error = '';
+		$pmpro_error   = '';
+		$level_changed = false;
 
 		// failed to get the user object.
 		if ( empty( $user ) ) {
@@ -166,10 +167,26 @@ switch ( $action ) {
 
 		// check the level
 		if ( null === $level_id ) {
-			$pmpro_error .= __( 'You must pass in a new level_id or 0.', 'pmpro-zapier' );
+			$pmpro_error .= ( empty( $pmpro_error ) ? '' : ' ' ) . __( 'You must pass in a new level_id or 0.', 'pmpro-zapier' );
+		} elseif ( empty( $pmpro_error ) && ! empty( $level_id ) && pmpro_hasMembershipLevel( $level_id, $user_id ) ) {
+			$pmpro_error .= __( 'This user already has the membership level.', 'pmpro-zapier' );
 		}
 
-		if ( empty( $pmpro_error ) && pmpro_changeMembershipLevel( $level_id, $user_id, 'zapier_changed' ) ) {
+		if ( empty( $pmpro_error ) ) {
+			if ( empty( $level_id ) ) {
+				// level_id 0 cancels all of the user's levels. Cancel each one, since pmpro_changeMembershipLevel( 0 ) is deprecated.
+				$level_changed = true;
+				foreach ( pmpro_getMembershipLevelsForUser( $user_id ) as $user_level ) {
+					if ( ! pmpro_cancelMembershipLevel( $user_level->id, $user_id, 'zapier_changed' ) ) {
+						$level_changed = false;
+					}
+				}
+			} else {
+				$level_changed = pmpro_changeMembershipLevel( $level_id, $user_id, 'zapier_changed' );
+			}
+		}
+
+		if ( empty( $pmpro_error ) && $level_changed ) {
 			echo json_encode( array( 'status' => 'success' ) );
 			pmproz_webhook_log( __( 'changed level', 'pmpro-zapier' ) );
 			$pmpro_email = new PMProEmail();
@@ -327,10 +344,11 @@ switch ( $action ) {
 		$order->billing->phone   = pmpro_getParam( 'billing_phone', 'REQUEST', $order->billing->phone );
 
 		if ( $order->saveOrder() ) {
-			echo json_encode( 
-				array( 
-					'status' => 'success' 
-				) 
+			echo json_encode(
+				array(
+					'status'     => 'success',
+					'order_code' => $order->code,
+				)
 			);
 
 			/**
@@ -358,9 +376,11 @@ switch ( $action ) {
 	case 'has_membership_level':
 		$user = pmproz_get_user_data();
 
-		$level_id = intval( pmpro_getParam( 'level_id' ) );
+		// pmpro_hasMembershipLevel() treats level 0 as "has no level", so a missing level_id must not become 0. An explicit level_id=0 still checks for no level.
+		$has_level_id = isset( $_REQUEST['level_id'] ) && is_scalar( $_REQUEST['level_id'] ) && '' !== trim( (string) $_REQUEST['level_id'] );
+		$level_id     = $has_level_id ? intval( $_REQUEST['level_id'] ) : null;
 
-		if ( ! empty( $user ) && pmpro_hasMembershipLevel( $level_id, $user->ID ) ) {
+		if ( ! empty( $user ) && $has_level_id && pmpro_hasMembershipLevel( $level_id, $user->ID ) ) {
 			echo json_encode( 'true' );
 		} else {
 			echo json_encode( 'false' );
