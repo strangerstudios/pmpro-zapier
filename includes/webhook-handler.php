@@ -307,10 +307,17 @@ switch ( $action ) {
 			$order = new MemberOrder( pmpro_getParam( 'id' ) );
 		}
 
+		// Don't create a new order when none matches. update_order doesn't read a user or level, so the new order had neither. Use add_order to create orders.
 		if ( empty( $order ) || empty( $order->id ) ) {
-			// assume this is a new order
-			$order       = new MemberOrder();
-			$order->code = pmpro_getParam( 'code' );    // in case they pass in a specific code
+			$pmpro_error = __( 'No order was found for the order, order_id, code, or id passed in. Use the add_order action to create a new order.', 'pmpro-zapier' );
+			echo json_encode(
+				array(
+					'status'  => 'failed',
+					'message' => $pmpro_error,
+				)
+			);
+			pmproz_webhook_log( $pmpro_error );
+			break;
 		}
 
 		// defaults to the existing order values if getParam is empty
