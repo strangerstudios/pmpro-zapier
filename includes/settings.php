@@ -185,7 +185,7 @@ function pmproz_list_of_available_actions(){
 		<tr>
 			<th scope="row"><?php esc_attr_e( 'add_order', 'pmpro-zapier' ); ?></th>
 			<td>
-				<p><strong><?php echo esc_html__( 'Accepted Data', 'pmpro-zapier' ) . ': ' . 'user_email, level_id, subtotal, tax, total, payment_type, cardtype, accountnumber, expirationmonth, expirationyear, status, gateway, gateway_environment, payment_transaction_id, subscription_transaction_id, affiliate_id, affiliate_subid, notes, checkout_id, billing_name, billing_street, billing_city, billing_state, billing_zip, billing_country, billing_phone.'; ?></strong></p>
+				<p><strong><?php echo esc_html__( 'Accepted Data', 'pmpro-zapier' ) . ': ' . 'user_id, user_login, user_email, level_id, subtotal, tax, total, payment_type, cardtype, accountnumber, expirationmonth, expirationyear, status, gateway, gateway_environment, payment_transaction_id, subscription_transaction_id, affiliate_id, affiliate_subid, notes, checkout_id, billing_name, billing_street, billing_city, billing_state, billing_zip, billing_country, billing_phone.'; ?></strong></p>
 				<p><?php esc_html_e( "This will create a new Paid Memberships Pro order for a user.", 'pmpro-zapier' ); ?></p>
 			</td>
 		</tr>
@@ -194,7 +194,7 @@ function pmproz_list_of_available_actions(){
 		<tr>
 			<th scope="row"><?php esc_attr_e( 'update_order', 'pmpro-zapier' ); ?></th>
 			<td>
-				<p><strong><?php echo esc_html__( 'Accepted Data', 'pmpro-zapier' ) . ': ' . 'user_email, level_id, subtotal, tax, total, payment_type, cardtype, accountnumber, expirationmonth, expirationyear, status, gateway, gateway_environment, payment_transaction_id, subscription_transaction_id, affiliate_id, affiliate_subid, notes, checkout_id, billing_name, billing_street, billing_city, billing_state, billing_zip, billing_country, billing_phone.'; ?></strong></p>
+				<p><strong><?php echo esc_html__( 'Accepted Data', 'pmpro-zapier' ) . ': ' . 'order (or order_id, code, id), subtotal, tax, total, payment_type, cardtype, accountnumber, expirationmonth, expirationyear, status, gateway, gateway_environment, payment_transaction_id, subscription_transaction_id, affiliate_id, affiliate_subid, notes, checkout_id, billing_name, billing_street, billing_city, billing_state, billing_zip, billing_country, billing_phone.'; ?></strong></p>
 				<p><?php esc_html_e( 'This will update an existing Paid Memberships Pro order.', 'pmpro-zapier' ); ?></p>
 			</td>
 		</tr>
