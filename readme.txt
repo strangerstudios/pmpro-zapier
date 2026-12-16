@@ -2,8 +2,8 @@
 Contributors: strangerstudios, paidmembershipspro
 Tags: paid memberships pro, pmpro, zapier
 Requires at least: 5.2
-Tested up to: 7.1
-Stable tag: 1.2.7
+Tested up to: 7.2
+Stable tag: 1.2.8
 
 Integrate activity on your membership site with thousands of other apps via Zapier.
 
@@ -38,7 +38,7 @@ The following parameters can be passed into the add_member Action:
 * first_name
 * last_name
 
-Note that user_email and level_id are required parameters; you must also pass in at least one of user_login, full_name, first_name, or last_name.
+Note that user_email and level_id are required parameters. If user_login is not passed in, a username will be generated.
 
 *change_membership_level*
 
@@ -90,10 +90,6 @@ The following parameters can be passed into the add_order Action:
 The following parameters can be passed into the update_order Action:
 
 * order, order_id, code, or id (required)
-* user_id
-* user_email
-* user_login
-* level_id
 * subtotal
 * tax
 * total
@@ -150,6 +146,12 @@ Please post it in the issues section of GitHub and we'll fix it as soon as we ca
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 1.2.8 - 2026-12-16 =
+* BUG FIX/ENHANCEMENT: The `update_order` action now returns an error when no matching order is found instead of creating an order without a user or level. Successful updates now also return the `order_code`. #87 (@dparker1005)
+* BUG FIX: Fixed an issue where the `has_membership_level` action would return `true` for non-members when the `level_id` was missing or not a number. #87 (@dparker1005)
+* BUG FIX: Fixed an issue where the `change_membership_level` action would return an empty error message when the user already had the level. #87 (@dparker1005)
+* BUG FIX: Fixed a "doing it wrong" notice when cancelling memberships by passing a `level_id` of 0 to the `change_membership_level` action. #87 (@dparker1005)
+
 = 1.2.7 - 2026-11-20 =
 * ENHANCEMENT: Corrected the `add_member` help text on the Zapier settings page and removed `couponamount` from the documented `add_order` and `update_order` fields, since it is not saved. #86 (@dparker1005)
 * BUG FIX: The `add_member` action now checks for a valid `level_id` before creating a user, and returns an error when the user can't be created instead of assigning the level to user ID 1. #82 (@dparker1005)
