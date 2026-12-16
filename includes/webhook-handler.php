@@ -383,9 +383,10 @@ switch ( $action ) {
 	case 'has_membership_level':
 		$user = pmproz_get_user_data();
 
-		// pmpro_hasMembershipLevel() treats level 0 as "has no level", so a missing level_id must not become 0. An explicit level_id=0 still checks for no level.
-		$has_level_id = isset( $_REQUEST['level_id'] ) && is_scalar( $_REQUEST['level_id'] ) && '' !== trim( (string) $_REQUEST['level_id'] );
-		$level_id     = $has_level_id ? intval( $_REQUEST['level_id'] ) : null;
+		// pmpro_hasMembershipLevel() treats level 0 as "has no level", so a missing or non-numeric level_id must not become 0. An explicit level_id=0 still checks for no level.
+		$raw_level_id = isset( $_REQUEST['level_id'] ) && is_scalar( $_REQUEST['level_id'] ) ? trim( (string) $_REQUEST['level_id'] ) : '';
+		$level_id     = intval( $raw_level_id );
+		$has_level_id = 0 !== $level_id || '0' === $raw_level_id;
 
 		if ( ! empty( $user ) && $has_level_id && pmpro_hasMembershipLevel( $level_id, $user->ID ) ) {
 			echo json_encode( 'true' );
