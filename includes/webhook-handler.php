@@ -23,7 +23,8 @@ if ( ! hash_equals( strtolower( (string) $pmproz_options['api_key'] ), $api_key 
 	exit;
 }
 
-pmproz_webhook_log( __( 'Data Received', 'pmpro-zapier' ) . ': ' . var_export( $_REQUEST, true ) );
+// Leave the API key out of the log.
+pmproz_webhook_log( __( 'Data Received', 'pmpro-zapier' ) . ': ' . var_export( array_diff_key( $_REQUEST, array( 'api_key' => '' ) ), true ) );
 
 // Bail if PMPro is not loaded
 if ( ! function_exists( 'pmpro_getParam' ) ) {
