@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T16:21:06+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Zapier Add On 1.2.8\n"
+"POT-Creation-Date: 2026-12-18T17:45:08+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Zapier Add On 1.2.9\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-zapier\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -54,6 +54,7 @@ msgstr "https://www.paidmembershipspro.com/add-ons/pmpro-zapier/"
 #: includes/webhook-handler.php:423
 #: includes/webhook-handler.php:451
 #: includes/webhook-handler.php:479
+#: includes/webhook-handler.php:480
 msgid "Zapier Log"
 msgstr "Zapier Log"
 
@@ -62,6 +63,7 @@ msgstr "Zapier Log"
 #: includes/webhook-handler.php:391
 #: includes/webhook-handler.php:419
 #: includes/webhook-handler.php:447
+#: includes/webhook-handler.php:448
 msgid "Logged On"
 msgstr "Ingelogd"
 
@@ -70,6 +72,7 @@ msgstr "Ingelogd"
 #: includes/webhook-handler.php:159
 #: includes/webhook-handler.php:169
 #: includes/webhook-handler.php:170
+#: includes/webhook-handler.php:171
 msgid "You must pass in a new level_id or 0."
 msgstr "Je moet een nieuwe level_id of 0 invullen."
 
@@ -80,6 +83,8 @@ msgstr "Je moet een nieuwe level_id of 0 invullen."
 #: includes/webhook-handler.php:206
 #: includes/webhook-handler.php:165
 #: includes/webhook-handler.php:223
+#: includes/webhook-handler.php:166
+#: includes/webhook-handler.php:224
 msgid "You must pass in a user_id, user_login, or user_email."
 msgstr "Je moet een user_id, user_login of user_email invoeren."
 
@@ -92,6 +97,8 @@ msgstr "Je moet een user_id, user_login of user_email invoeren."
 #: includes/webhook-handler.php:123
 #: includes/webhook-handler.php:174
 #: includes/webhook-handler.php:191
+#: includes/webhook-handler.php:124
+#: includes/webhook-handler.php:192
 msgid "changed level"
 msgstr "veranderd niveau"
 
@@ -105,33 +112,40 @@ msgstr "Je moet een geldig level_id opgeven."
 #: includes/webhook-handler.php:100
 #: includes/webhook-handler.php:112
 #: includes/webhook-handler.php:172
+#: includes/webhook-handler.php:113
+#: includes/webhook-handler.php:173
 msgid "This user already has the membership level."
 msgstr "Deze gebruiker heeft al een lidmaatschap niveau."
 
 #: includes/webhook-handler.php:96
 #: includes/webhook-handler.php:98
 #: includes/webhook-handler.php:110
+#: includes/webhook-handler.php:111
 msgid "User creation failed."
 msgstr "Gebruiker aanmaken is mislukt."
 
 #: includes/webhook-handler.php:54
 #: includes/webhook-handler.php:56
 #: includes/webhook-handler.php:60
+#: includes/webhook-handler.php:61
 msgid "You must pass the user_email parameter to the add_member method."
 msgstr "Je moet de parameter user_email doorgeven aan de methode add_member."
 
 #: includes/webhook-handler.php:35
 #: includes/webhook-handler.php:37
+#: includes/webhook-handler.php:38
 msgid "add member called successfully"
 msgstr "Toevoegen lid met succes aangeroepen"
 
 #: includes/webhook-handler.php:28
 #: includes/webhook-handler.php:30
+#: includes/webhook-handler.php:31
 msgid "Paid Memberships Pro must be activated."
 msgstr "Paid Memberships Pro moet geactiveerd zijn."
 
 #: includes/webhook-handler.php:24
 #: includes/webhook-handler.php:26
+#: includes/webhook-handler.php:27
 msgid "Data Received"
 msgstr "Gegevens ontvangen"
 
@@ -399,13 +413,17 @@ msgstr ""
 #: includes/webhook-handler.php:346
 #: includes/webhook-handler.php:286
 #: includes/webhook-handler.php:371
+#: includes/webhook-handler.php:287
+#: includes/webhook-handler.php:372
 msgid "The order could not be saved."
 msgstr ""
 
 #: includes/webhook-handler.php:48
+#: includes/webhook-handler.php:49
 msgid "You must pass in a valid level_id."
 msgstr ""
 
 #: includes/webhook-handler.php:312
+#: includes/webhook-handler.php:313
 msgid "No order was found for the order, order_id, code, or id passed in. Use the add_order action to create a new order."
 msgstr ""
