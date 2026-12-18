@@ -3,7 +3,7 @@ Contributors: strangerstudios, paidmembershipspro
 Tags: paid memberships pro, pmpro, zapier
 Requires at least: 5.2
 Tested up to: 7.2
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 
 Integrate activity on your membership site with thousands of other apps via Zapier.
 
@@ -146,6 +146,9 @@ Please post it in the issues section of GitHub and we'll fix it as soon as we ca
 Please visit our premium support site at http://www.paidmembershipspro.com for more documentation and our support forums.
 
 == Changelog ==
+= 1.2.9 - 2026-12-18 =
+* SECURITY: The webhook debug log no longer records the API key or member passwords sent to the `add_member` action. If you had debug logging enabled, delete your old log file and regenerate your API key. #88 (@dparker1005)
+
 = 1.2.8 - 2026-12-16 =
 * BUG FIX/ENHANCEMENT: The `update_order` action now returns an error when no matching order is found instead of creating an order without a user or level. Successful updates now also return the `order_code`. #87 (@dparker1005)
 * BUG FIX: Fixed an issue where the `has_membership_level` action would return `true` for non-members when the `level_id` was missing or not a number. #87 (@dparker1005)
